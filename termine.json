@@ -16,6 +16,14 @@
     "name": "Ende Probewoche",
     "ort": "Dobel"
   },
+  
+  {
+    "datum": "2027-03-09",
+    "zeit": "ca. 9:00",
+    "typ": "Probe",
+    "name": "Technik: Sound aufbauen und testen",
+    "ort": "Turnhalle 1"
+  },
 
   {
     "datum": "2027-03-10",
@@ -26,7 +34,7 @@
   },
   
   {
-    "datum": "2027-03-15",
+    "datum": "2027-03-12",
     "zeit": "07:50",
     "typ": "Aufbau",
     "name": "Beginn des Aufbaus in der Aula",
@@ -34,7 +42,7 @@
   },
   {
     "datum": "2027-03-17",
-    "zeit": "13:45",
+    "zeit": "13:30",
     "typ": "Probe",
     "name": "Laufprobe ohne Gäste",
     "ort": "Aula"
@@ -51,21 +59,21 @@
     "datum": "2027-03-19",
     "zeit": "ca. 19:00",
     "typ": "Aufführung",
-    "name": "Aufführung 1",
+    "name": "1. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
     "ort": "Aula"
   },
   {
     "datum": "2027-03-20",
     "zeit": "ca. 19:00",
     "typ": "Aufführung",
-    "name": "2. Aufführung",
+    "name": "2. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
     "ort": "Aula"
   },
     {
     "datum": "2027-03-21",
-    "zeit": "ca. ca. 16:00",
+    "zeit": "ca. 16:00",
     "typ": "Aufführung",
-    "name": "3. Aufführung",
+    "name": "3. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
     "ort": "Aula"
   },
 
