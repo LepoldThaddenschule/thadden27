@@ -25,26 +25,26 @@
     "zeit": "ca. 9:00",
     "typ": "Probe",
     "name": "Technik: Sound aufbauen und testen",
-    "ort": "Turnhalle 1"
+    "ort": "Aula (TH1)"
   },
 
   {
     "veranstaltung": "festakt",
     "datum": "2027-03-10",
     "zeit": "17:30",
-    "zeit_ende": "19:30",
+    "zeit_ende": "ca. 19:30",
     "typ": "Probe",
     "name": "Orchesterprobe",
-    "ort": "Turnhalle 1"
+    "ort": "Aula (TH1)"
   },
   {
     "veranstaltung": "kultur",
     "datum": "2027-03-10",
     "zeit": "20:00",
-    "zeit_ende": "22:00",
+    "zeit_ende": "ca. 22:00",
     "typ": "Probe",
     "name": "Orchesterprobe (2. Teil mit dem CrossOver-Chor)",
-    "ort": "Turnhalle 1"
+    "ort": "Aula (TH1)"
   },
 
   {
@@ -53,7 +53,7 @@
     "zeit": "07:50",
     "typ": "Aufbau",
     "name": "Beginn des Aufbaus in der Aula",
-    "ort": "Aula"
+    "ort": "Aula (TH1)"
   },
   {
     "veranstaltung": "kultur",
@@ -61,16 +61,16 @@
     "zeit": "13:30",
     "typ": "Probe",
     "name": "Laufprobe ohne Gäste",
-    "ort": "Aula"
+    "ort": "Aula (TH1)"
   },
   {
     "veranstaltung": "kultur",
     "datum": "2027-03-18",
     "zeit": "18:00",
-    "zeit_ende": "22:00",
+    "zeit_ende": "ca. 22:00",
     "typ": "Probe",
     "name": "Generalprobe",
-    "ort": "Aula"
+    "ort": "Aula (TH1)"
   },
 
   {
@@ -79,7 +79,7 @@
     "zeit": "ca. 19:00",
     "typ": "Aufführung",
     "name": "1. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
-    "ort": "Aula: Treffpunkt Musiker: 17:00"
+    "ort": "Aula (TH1): Treffpunkt Musiker: 17:00"
   },
   {
     "veranstaltung": "kultur",
@@ -87,15 +87,15 @@
     "zeit": "ca. 19:00",
     "typ": "Aufführung",
     "name": "2. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
-    "ort": "Aula: Treffpunkt Musiker: 17:00"
+    "ort": "Aula (TH1): Treffpunkt Musiker: 17:00"
   },
   {
     "veranstaltung": "kultur",
     "datum": "2027-03-21",
     "zeit": "ca. 16:00",
     "typ": "Aufführung",
-    "name": "3. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
-    "ort": "Aula: Treffpunkt Musiker: 17:00"
+    "name": "3. Aufführung (Saalöffnung bei schlechtem Wetter: 15:15)",
+    "ort": "Aula (TH1): Treffpunkt Musiker: 14:00"
   },
 
   {
@@ -104,14 +104,14 @@
     "zeit": "07:50",
     "typ": "Abbau",
     "name": "Beginn des Abbaus in der Aula",
-    "ort": "Aula"
+    "ort": "Aula (TH1)"
   },
 
   {
     "veranstaltung": "festakt",
     "datum": "2027-04-05",
     "zeit": "18:00",
-    "zeit_ende": "19:00",
+    "zeit_ende": "ca. 19:00",
     "typ": "Probe",
     "name": "Generalprobe"
   },
