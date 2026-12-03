@@ -1,5 +1,6 @@
 [
   {
+    "veranstaltung": "kultur",
     "datum": "2027-02-23",
     "zeit": "9:00",
     "zeit_ende": "20:00",
@@ -9,6 +10,7 @@
     "notiz": "38 Betten + Chalet mit 28 Betten"
   },
   {
+    "veranstaltung": "kultur",
     "datum": "2027-02-26",
     "zeit": "9:00",
     "zeit_ende": "16:00",
@@ -16,8 +18,9 @@
     "name": "Ende Probewoche",
     "ort": "Dobel"
   },
-  
+
   {
+    "veranstaltung": "kultur",
     "datum": "2027-03-09",
     "zeit": "ca. 9:00",
     "typ": "Probe",
@@ -26,14 +29,26 @@
   },
 
   {
+    "veranstaltung": "festakt",
     "datum": "2027-03-10",
-    "zeit": "ca. 20:00",
+    "zeit": "17:30",
+    "zeit_ende": "19:30",
     "typ": "Probe",
-    "name": "Musikprobe mit dem Cross-Over-Chor",
+    "name": "Orchesterprobe",
     "ort": "Turnhalle 1"
   },
-  
   {
+    "veranstaltung": "kultur",
+    "datum": "2027-03-10",
+    "zeit": "20:00",
+    "zeit_ende": "22:00",
+    "typ": "Probe",
+    "name": "Orchesterprobe (2. Teil mit dem CrossOver-Chor)",
+    "ort": "Turnhalle 1"
+  },
+
+  {
+    "veranstaltung": "kultur",
     "datum": "2027-03-12",
     "zeit": "07:50",
     "typ": "Aufbau",
@@ -41,6 +56,7 @@
     "ort": "Aula"
   },
   {
+    "veranstaltung": "kultur",
     "datum": "2027-03-17",
     "zeit": "13:30",
     "typ": "Probe",
@@ -48,14 +64,17 @@
     "ort": "Aula"
   },
   {
+    "veranstaltung": "kultur",
     "datum": "2027-03-18",
-    "zeit": "ca. 18:00",
+    "zeit": "18:00",
+    "zeit_ende": "22:00",
     "typ": "Probe",
     "name": "Generalprobe",
     "ort": "Aula"
   },
 
   {
+    "veranstaltung": "kultur",
     "datum": "2027-03-19",
     "zeit": "ca. 19:00",
     "typ": "Aufführung",
@@ -63,13 +82,15 @@
     "ort": "Aula: Treffpunkt Musiker: 17:00"
   },
   {
+    "veranstaltung": "kultur",
     "datum": "2027-03-20",
     "zeit": "ca. 19:00",
     "typ": "Aufführung",
     "name": "2. Aufführung (Saalöffnung bei schlechtem Wetter: 18:15)",
     "ort": "Aula: Treffpunkt Musiker: 17:00"
   },
-    {
+  {
+    "veranstaltung": "kultur",
     "datum": "2027-03-21",
     "zeit": "ca. 16:00",
     "typ": "Aufführung",
@@ -77,11 +98,37 @@
     "ort": "Aula: Treffpunkt Musiker: 17:00"
   },
 
-    {
+  {
+    "veranstaltung": "kultur",
     "datum": "2027-03-22",
     "zeit": "07:50",
     "typ": "Abbau",
     "name": "Beginn des Abbaus in der Aula",
     "ort": "Aula"
+  },
+
+  {
+    "veranstaltung": "festakt",
+    "datum": "2027-04-05",
+    "zeit": "18:00",
+    "zeit_ende": "19:00",
+    "typ": "Probe",
+    "name": "Generalprobe"
+  },
+  {
+    "veranstaltung": "festakt",
+    "datum": "2027-04-06",
+    "zeit": "16:00",
+    "zeit_ende": "16:30",
+    "typ": "Probe",
+    "name": "Anspielprobe"
+  },
+  {
+    "veranstaltung": "festakt",
+    "datum": "2027-04-06",
+    "zeit": "17:00",
+    "zeit_ende": "19:30",
+    "typ": "Aufführung",
+    "name": "Festakt"
   }
 ]
