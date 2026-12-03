@@ -538,7 +538,7 @@ function mkBadges(sc){
   }
   return w;
 }
-function startLoad(){showLdr('Lade\u2026');fetch(CSV_FILE).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(buf){var res=parseCSV(dec(buf));S.ensembles=res.ensembles;S.tree=res.tree;S.colorMap=res.colorMap;S.leitungen=res.leitungen||[];S.sel=[];S.lf=null;setSt(res.ensembles.length+' Ensembles \u00b7 '+res.tree.length+' Szenen',true);hideLdr();loadManifest();render();}).catch(function(){hideLdr();setSt('Demo-Daten',false);loadDemo();});}
+function startLoad(){showLdr('Lade\u2026');fetch(CSV_FILE).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(buf){var res=parseCSV(dec(buf));S.ensembles=res.ensembles;S.tree=res.tree;S.colorMap=res.colorMap;S.leitungen=res.leitungen||[];S.sel=[];S.lf=null;setSt(res.ensembles.length+' Ensembles \u00b7 '+res.tree.length+' Szenen',true);hideLdr();loadManifest();render();S.ready=true;route(true);}).catch(function(){hideLdr();setSt('Demo-Daten',false);loadDemo();});}
 function fileUrl(path){
   if(!path)return '';
   path=String(path).trim();
@@ -602,6 +602,7 @@ function loadManifest(){
       }
     }
     render();
+    if(parseRoute().v==='info'&&!_infoShown)route(true);
     if(_currentDetail){
       var fs=document.getElementById('files-section-'+_currentDetail);
       if(fs){var nf=mkFileSection(_currentDetail);fs.parentNode.replaceChild(nf,fs);}
@@ -657,7 +658,7 @@ function mkUB(sc){var b=document.createElement('div');b.className='ub '+sceneTyp
 function mkTags(cont,ens){var sh=ens.slice(0,6);for(var i=0;i<sh.length;i++){var e=sh[i];var c=S.colorMap[e]||PAL[0];var t=document.createElement('span');t.className='etag';t.textContent=e;t.style.background=c.bg;t.style.borderColor=c.bd;t.style.color=c.tx;if(!allSel())t.style.opacity=S.sel.indexOf(e)>=0?'1':'0.3';cont.appendChild(t);}if(ens.length>6){var m=document.createElement('span');m.className='etag';m.textContent='+'+(ens.length-6);m.style.background='var(--sur2)';m.style.borderColor='var(--brd)';m.style.color='var(--tx-mt)';cont.appendChild(m);}}
 function aSVG(){return'<svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 1l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
 function findSc(id,nodes){for(var i=0;i<nodes.length;i++){if(nodes[i].id===id)return nodes[i];if(nodes[i].sub&&nodes[i].sub.length){var f=findSc(id,nodes[i].sub);if(f)return f;}}return null;}
-function showDetail(id,noHistory){var sc=findSc(id,S.tree);if(!sc)return;setView('detail');document.getElementById('main').scrollTop=0;_currentDetail=id;if(!noHistory)history.pushState({view:'detail',id:id},'',location.pathname+'?szene='+encodeURIComponent(id));document.getElementById('vlist').style.display='none';document.getElementById('vdetail').style.display='flex';document.getElementById('btn-col').style.display='none';document.getElementById('btn-exp').style.display='none';var dc=document.getElementById('dcontent');dc.innerHTML='';var back=document.createElement('button');back.className='back-btn';back.textContent='\u2190 Zur\xfcck';back.onclick=showList;dc.appendChild(back);var dh=document.createElement('div');dh.className='dheader';dh.innerHTML='<div class="dnum">Szene '+esc(sc.id)+'</div><div class="dtitle">'+esc(sc.name)+'</div>';var dmeta=document.createElement('div');dmeta.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;';if(sc.zeit&&sc.zeit!=='alle'){var pp=document.createElement('span');pp.className='zpill '+sc.zeit;pp.textContent=sc.zeit==='vergangenheit'?'Vergangenheit':'Gegenwart';dmeta.appendChild(pp);}if(sc.leitung){var dl=document.createElement('span');dl.className='leit-detail';dl.innerHTML='\u266a <strong>Mus. Leitung:</strong>\u00a0'+esc(sc.leitung);dmeta.appendChild(dl);}if(dmeta.children.length)dh.appendChild(dmeta);dc.appendChild(dh);if(sc.sub&&sc.sub.length){var sh=document.createElement('div');sh.className='sec-h';sh.textContent='Unterszenen';dc.appendChild(sh);for(var i=0;i<sc.sub.length;i++){var sub=sc.sub[i];var item=document.createElement('div');item.className='dsub';item.onclick=(function(id){return function(){showDetail(id);};})(sub.id);var sn=document.createElement('span');sn.className='dsub-num';sn.textContent=sub.id;item.appendChild(sn);var snm=document.createElement('span');snm.className='dsub-name';snm.textContent=sub.name;item.appendChild(snm);if(sub.leitung){var lt4=document.createElement('span');lt4.className='leit-tag';lt4.style.marginLeft='4px';lt4.textContent='\u266a\u00a0'+sub.leitung;item.appendChild(lt4);}var sarr=document.createElement('span');sarr.style.color='var(--tx-dim)';sarr.textContent=' \u203a';item.appendChild(sarr);dc.appendChild(item);}}if(sc.ensembles.length){var sh2=document.createElement('div');sh2.className='sec-h';sh2.textContent='Beteiligte Ensembles';dc.appendChild(sh2);var tg=document.createElement('div');tg.className='etags';tg.style.marginBottom='6px';mkTags(tg,sc.ensembles);dc.appendChild(tg);}dc.appendChild(mkFileSection(sc.id));}
+function showDetail(id,noHistory){if(!noHistory){go('#/szene/'+encodeURIComponent(id));return;}var sc=findSc(id,S.tree);if(!sc)return false;setView('detail');document.getElementById('main').scrollTop=0;_currentDetail=id;document.title='Szene '+sc.id+' · '+sc.name+' · Thadden27';document.getElementById('vlist').style.display='none';document.getElementById('vdetail').style.display='flex';document.getElementById('btn-col').style.display='none';document.getElementById('btn-exp').style.display='none';var dc=document.getElementById('dcontent');dc.innerHTML='';var back=document.createElement('button');back.className='back-btn';back.textContent='\u2190 Zur\xfcck';back.onclick=goBack;dc.appendChild(back);var dh=document.createElement('div');dh.className='dheader';dh.innerHTML='<div class="dnum">Szene '+esc(sc.id)+'</div><div class="dtitle">'+esc(sc.name)+'</div>';var dmeta=document.createElement('div');dmeta.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;';if(sc.zeit&&sc.zeit!=='alle'){var pp=document.createElement('span');pp.className='zpill '+sc.zeit;pp.textContent=sc.zeit==='vergangenheit'?'Vergangenheit':'Gegenwart';dmeta.appendChild(pp);}if(sc.leitung){var dl=document.createElement('span');dl.className='leit-detail';dl.innerHTML='\u266a <strong>Mus. Leitung:</strong>\u00a0'+esc(sc.leitung);dmeta.appendChild(dl);}if(dmeta.children.length)dh.appendChild(dmeta);dc.appendChild(dh);if(sc.sub&&sc.sub.length){var sh=document.createElement('div');sh.className='sec-h';sh.textContent='Unterszenen';dc.appendChild(sh);for(var i=0;i<sc.sub.length;i++){var sub=sc.sub[i];var item=document.createElement('div');item.className='dsub';item.onclick=(function(id){return function(){showDetail(id);};})(sub.id);var sn=document.createElement('span');sn.className='dsub-num';sn.textContent=sub.id;item.appendChild(sn);var snm=document.createElement('span');snm.className='dsub-name';snm.textContent=sub.name;item.appendChild(snm);if(sub.leitung){var lt4=document.createElement('span');lt4.className='leit-tag';lt4.style.marginLeft='4px';lt4.textContent='\u266a\u00a0'+sub.leitung;item.appendChild(lt4);}var sarr=document.createElement('span');sarr.style.color='var(--tx-dim)';sarr.textContent=' \u203a';item.appendChild(sarr);dc.appendChild(item);}}if(sc.ensembles.length){var sh2=document.createElement('div');sh2.className='sec-h';sh2.textContent='Beteiligte Ensembles';dc.appendChild(sh2);var tg=document.createElement('div');tg.className='etags';tg.style.marginBottom='6px';mkTags(tg,sc.ensembles);dc.appendChild(tg);}dc.appendChild(mkFileSection(sc.id));}
 function mkFileSection(sid){var wrap=document.createElement('div');wrap.id='files-section-'+sid;
 var sh0=document.createElement('div');sh0.className='sec-h sec-desc';sh0.textContent='Beschreibung';wrap.appendChild(sh0);
 var card0=document.createElement('div');card0.className='file-card';
@@ -763,17 +764,18 @@ if(pdfs.length>0){
 }
 card.appendChild(bod);wrap.appendChild(card);
 return wrap;}
-function showList(noHistory){_currentDetail=null;setView('list');if(!noHistory&&(!history.state||history.state.view!=='list'))history.pushState({view:'list'},'',location.pathname);document.getElementById('vlist').style.display='';document.getElementById('vdetail').style.display='none';if(S.tree.length){document.getElementById('btn-col').style.display='';document.getElementById('btn-exp').style.display='';}}
+function showList(noHistory){if(!noHistory){go('#/');return;}showPage('besetzung',true);_currentDetail=null;setView('list');document.getElementById('vlist').style.display='';document.getElementById('vdetail').style.display='none';if(S.tree.length){document.getElementById('btn-col').style.display='';document.getElementById('btn-exp').style.display='';}}
 function showInfo(noHistory){
-  if(!S.infoFile)return;
+  if(!noHistory){go('#/info');return;}
+  if(!S.infoFile)return false;
   _currentDetail=null;setView('detail');document.getElementById('main').scrollTop=0;
-  if(!noHistory)history.pushState({view:'info'},'',location.pathname+'?info=1');
+  document.title='Generelle Informationen · Thadden27';
   document.getElementById('vlist').style.display='none';
   document.getElementById('vdetail').style.display='flex';
   document.getElementById('btn-col').style.display='none';
   document.getElementById('btn-exp').style.display='none';
   var dc=document.getElementById('dcontent');dc.innerHTML='';
-  var back=document.createElement('button');back.className='back-btn';back.textContent='← Zur\xfcck';back.onclick=showList;dc.appendChild(back);
+  var back=document.createElement('button');back.className='back-btn';back.textContent='← Zur\xfcck';back.onclick=goBack;dc.appendChild(back);
   var dh=document.createElement('div');dh.className='dheader';dh.innerHTML='<div class="dtitle">Generelle Informationen zum St\xfcck</div>';dc.appendChild(dh);
   var card=document.createElement('div');card.className='file-card';
   var bod=document.createElement('div');bod.className='file-card-body';
@@ -798,13 +800,15 @@ function setZ(btn){
   S.zf=btn.getAttribute('data-z');render();
 }
 function rFBar(){var bar=document.getElementById('fbar'),ch=document.getElementById('fbar-chips');ch.innerHTML='';var hasF=!allSel()||S.lf||S.zf!=='alle'||S.ff.pdf||S.ff.mp3||S.ff.txt; if(hasF){bar.classList.add('on');for(var i=0;i<S.sel.length;i++){var c=document.createElement('span');c.className='fchip';c.textContent=S.sel[i];ch.appendChild(c);}if(S.lf){var lc=document.createElement('span');lc.className='fchip';lc.textContent='\u266a '+S.lf;ch.appendChild(lc);}if(S.zf!=='alle'){var zc=document.createElement('span');zc.className='fchip';zc.textContent=S.zf==='vergangenheit'?'Vergangenheit':'Gegenwart';ch.appendChild(zc);}if(S.ff.txt){var tc=document.createElement('span');tc.className='fchip';tc.textContent='Beschreibung vorhanden';ch.appendChild(tc);}if(S.ff.pdf){var pc=document.createElement('span');pc.className='fchip';pc.textContent='Noten vorhanden';ch.appendChild(pc);}if(S.ff.mp3){var ac=document.createElement('span');ac.className='fchip';ac.textContent='Audio vorhanden';ch.appendChild(ac);}}else bar.classList.remove('on');var ab=document.getElementById('alle-btn');if(ab){if(allSel())ab.classList.add('on');else ab.classList.remove('on');}}
-function openSB(){if(document.body.dataset.view!=='list'){showPage('besetzung');showList();}document.getElementById('sidebar').classList.add('open');document.getElementById('mob-overlay').classList.add('on');}
+function openSB(){if(document.body.dataset.view!=='list'){go('#/');}document.getElementById('sidebar').classList.add('open');document.getElementById('mob-overlay').classList.add('on');}
 function closeSB(){document.getElementById('sidebar').classList.remove('open');document.getElementById('mob-overlay').classList.remove('on');}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-function loadDemo(){var csv="Akt;Szene;Name;Vergangenheit;Gegenwart;Musikalische Leitung;Philharmoniker;Kammerorchester;Chor A;Chor B;Ballett;Schauspiel;T\xe4nzer Solo\nProlog;1;Ouvert\xfcre;X;;Max Mustermann;X;;;;;;\nProlog;1a;Streicher-Intro;X;;Max Mustermann;X;;;;;;\nProlog;2;Einleitung;;X;;;;;;;;X;;\nAkt I;3;Ballsaal der Gr\xe4fin;X;;Max Mustermann;X;;X;;;X;\nAkt I;3.1;Einzug der G\xe4ste;X;;Max Mustermann;X;;X;;;;\nAkt I;3.2;Erster Tanz;X;;Max Mustermann;X;;;;X;;X\nAkt I;4;Ankunft des Fremden;X;;;;;;;X;;\nAkt I;5;Erstes Gespr\xe4ch;;X;;;;;;;;X;;\nAkt I;Pause;Pause;;X;;;;;;;\nAkt II;6;Marktplatz;;X;;X;;X;X;;;\nAkt II;6.1;H\xe4ndler rufen;;X;;X;;X;;;;\nAkt II;7;Traumsequenz;X;;Maria Muster;;;X;;;X;X\nAkt II;8;Konfrontation;;X;;;;;;;X;;\nAkt III;9;Finale Chor;X;;Max Mustermann;X;;X;X;;;\nAkt III;9.1;Sopran-Solo;X;;Maria Muster;;;X;;;;\nAkt III;10;Epilog;;X;;;;;;;X;;";var res=parseCSV(csv);S.ensembles=res.ensembles;S.tree=res.tree;S.colorMap=res.colorMap;S.leitungen=res.leitungen||[];S.sel=[];S.lf=null;setSt('Demo \u00b7 '+res.ensembles.length+' Ensembles \u00b7 '+res.tree.length+' Szenen',true);render();}
+function loadDemo(){var csv="Akt;Szene;Name;Vergangenheit;Gegenwart;Musikalische Leitung;Philharmoniker;Kammerorchester;Chor A;Chor B;Ballett;Schauspiel;T\xe4nzer Solo\nProlog;1;Ouvert\xfcre;X;;Max Mustermann;X;;;;;;\nProlog;1a;Streicher-Intro;X;;Max Mustermann;X;;;;;;\nProlog;2;Einleitung;;X;;;;;;;;X;;\nAkt I;3;Ballsaal der Gr\xe4fin;X;;Max Mustermann;X;;X;;;X;\nAkt I;3.1;Einzug der G\xe4ste;X;;Max Mustermann;X;;X;;;;\nAkt I;3.2;Erster Tanz;X;;Max Mustermann;X;;;;X;;X\nAkt I;4;Ankunft des Fremden;X;;;;;;;X;;\nAkt I;5;Erstes Gespr\xe4ch;;X;;;;;;;;X;;\nAkt I;Pause;Pause;;X;;;;;;;\nAkt II;6;Marktplatz;;X;;X;;X;X;;;\nAkt II;6.1;H\xe4ndler rufen;;X;;X;;X;;;;\nAkt II;7;Traumsequenz;X;;Maria Muster;;;X;;;X;X\nAkt II;8;Konfrontation;;X;;;;;;;X;;\nAkt III;9;Finale Chor;X;;Max Mustermann;X;;X;X;;;\nAkt III;9.1;Sopran-Solo;X;;Maria Muster;;;X;;;;\nAkt III;10;Epilog;;X;;;;;;;X;;";var res=parseCSV(csv);S.ensembles=res.ensembles;S.tree=res.tree;S.colorMap=res.colorMap;S.leitungen=res.leitungen||[];S.sel=[];S.lf=null;setSt('Demo \u00b7 '+res.ensembles.length+' Ensembles \u00b7 '+res.tree.length+' Szenen',true);render();S.ready=true;route(true);}
 
-function showPage(page){
+function showPage(page,noHistory){
+  if(!noHistory){go(page==='termine'?'#/termine':'#/');return;}
   var isBes = page==='besetzung';
+  document.title = isBes ? 'Thadden27 · Besetzung' : 'Termine · Thadden27';
   setView(isBes?'list':'termine');closeSB();document.getElementById('main').scrollTop=0;
   document.getElementById('sidebar').style.display = isBes ? '' : 'none';
   document.getElementById('vlist').style.display   = isBes ? '' : 'none';
@@ -920,14 +924,64 @@ function renderTermine(){
   });
 }
 
-window.addEventListener('popstate',function(e){if(e.state&&e.state.view==='detail'){showDetail(e.state.id,true);}else if(e.state&&e.state.view==='info'){showInfo(true);}else{showList(true);}});
-function checkUrlNav(){var p=new URLSearchParams(location.search);var s=p.get('szene');if(s)setTimeout(function(){showDetail(s,true);},150);if(p.get('info'))setTimeout(function(){showInfo(true);},150);}
+/* ===== Navigation (Hash-Router) =====
+   Adressen:  #/            Szenenliste
+              #/szene/6.2   Detailansicht einer Szene
+              #/info        Generelle Informationen
+              #/termine     Termine
+   Jeder Klick ruft go() auf; go() legt einen Verlaufseintrag an und route()
+   zeigt die passende Ansicht. Vor/Zurück im Browser landen ebenfalls in route(). */
+var _lastRoute=null,_listScroll=0,_infoShown=false;
+function parseRoute(){
+  var h=location.hash.replace(/^#\/?/,'');
+  var parts=h.split('/');
+  if(parts[0]==='szene'&&parts[1]){try{return{v:'szene',id:decodeURIComponent(parts.slice(1).join('/'))};}catch(e){return{v:'szene',id:parts.slice(1).join('/')};}}
+  if(parts[0]==='info')return{v:'info'};
+  if(parts[0]==='termine')return{v:'termine'};
+  return{v:'list'};
+}
+function go(hash){
+  if(location.hash===hash||(hash==='#/'&&!location.hash)){route(true);return;}
+  history.pushState({app:1},'',location.pathname+location.search+hash);
+  route();
+}
+function goBack(){
+  /* Zurück-Button in der Detailansicht: wie Browser-Zurück, solange man
+     innerhalb der Seite navigiert hat; sonst (z.B. über geteilten Link
+     direkt gekommen) zur Szenenliste. */
+  if(history.state&&history.state.app)history.back();else go('#/');
+}
+function route(force){
+  var key=location.hash||'#/';
+  if(!force&&key===_lastRoute)return;
+  var r=parseRoute(),main=document.getElementById('main');
+  if(document.body.dataset.view==='list'&&_lastRoute!==null)_listScroll=main.scrollTop;
+  _lastRoute=key;_infoShown=false;
+  if(r.v==='termine'){showPage('termine',true);return;}
+  showPage('besetzung',true);
+  if(r.v==='szene'){
+    if(!S.ready)return;                       /* wird nach dem Laden erneut aufgerufen */
+    if(showDetail(r.id,true)===false){history.replaceState(null,'',location.pathname+location.search+'#/');_lastRoute='#/';showList(true);}
+    return;
+  }
+  if(r.v==='info'){
+    if(showInfo(true)!==false){_infoShown=true;return;}  /* sonst: Info-Datei noch nicht geladen */
+  }
+  showList(true);
+  main.scrollTop=_listScroll;
+}
+window.addEventListener('popstate',function(){route();});
+window.addEventListener('hashchange',function(){route();});
+/* Alte Links (?szene=6.2 bzw. ?info=1) auf die neuen Adressen umschreiben */
+(function(){
+  var p=new URLSearchParams(location.search),s=p.get('szene');
+  if(s||p.get('info'))history.replaceState(null,'',location.pathname+(s?'#/szene/'+encodeURIComponent(s):'#/info'));
+})();
 setView('list');
-if(!history.state)history.replaceState({view:'list'},'',location.href);
+route(true);
 var initZb=document.querySelector('.zb.on');
 if(initZb){var initChk=initZb.querySelector('.fil-chk');if(initChk)initChk.textContent='✓';}
 startLoad();
-checkUrlNav();
 loadTermine();
 </script>
 </body>
